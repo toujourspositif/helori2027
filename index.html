@@ -608,7 +608,7 @@ section[id]{scroll-margin-top:72px}
 
     <div class="media-sub">
       <div>
-        <h3 class="t-display">Vrai ou Kayou</h3>
+        <h3 class="t-display">Vrai ou Kayoux</h3>
         <p class="lede">La rubrique de vérification de Kayoux Média. Touchez une affirmation pour connaître le verdict de notre rédaction.</p>
         <div class="vk" id="vk"></div>
       </div>
@@ -629,7 +629,7 @@ section[id]{scroll-margin-top:72px}
 
     <div class="possede">
       <h3 class="t-display" style="font-size:2rem">Ils parlent d'Helori</h3>
-      <div class="logos"><span>Kayoux Média</span><span>Kayoux Matin</span><span>Kayoux Info</span><span>Le Petit Kayou</span></div>
+      <div class="logos"><span>Kayoux Média</span><span>Kayoux Matin</span><span>Kayoux Info</span><span>Le Petit Kayoux</span></div>
       <p>Ces quatre titres appartiennent au même groupe, le Groupe Kayoux, qui détient aussi un kayoux et une caméra. Toute ressemblance avec la concentration des médias dans la vraie vie est volontaire. Kayoux Média est un média parodique : il caricature les médias qui défendent certaines idées plus que d'autres, en commençant par lui-même.</p>
     </div>
   </div>
@@ -726,7 +726,7 @@ section[id]{scroll-margin-top:72px}
       </div>
       <div><h4>Campagne</h4><ul><li><a href="#candidat">Le candidat</a></li><li><a href="#programme">Programme</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#flyers">Flyers à collectionner</a></li></ul></div>
       <div><h4>Participer</h4><ul><li><a href="#soutien">Je soutiens</a></li><li><a href="#dons">Faire un don</a></li><li><a href="#presse">Espace presse</a></li></ul></div>
-      <div><h4>Kayoux Média</h4><ul><li><a href="#media">Dernières vidéos</a></li><li><a href="#media">Vrai ou Kayou</a></li><li><span style="color:#aaa">Comptes sociaux bientôt ouverts</span></li></ul></div>
+      <div><h4>Kayoux Média</h4><ul><li><a href="#media">Dernières vidéos</a></li><li><a href="#media">Vrai ou Kayoux</a></li><li><span style="color:#aaa">Comptes sociaux bientôt ouverts</span></li></ul></div>
     </div>
     <div class="legal">
       <p><b>Mentions légales.</b> Site de campagne pour l'élection des délégués 2027-2028. Candidat et éditeur : Helori Le Dantec Anhalt. Directeur de la publication : Gyven Studio Création graphique : Gyven Studio. Hébergement : un nuage, quelque part. Financement de la campagne : aucun.</p>
@@ -778,15 +778,15 @@ const VIDEOS = [
   {id:"v4", rub:"Mot du jour", t:"Le mot du jour : « abracadabrantesque », ou l'art de ne pas dire non", d:"2:30", bg:"url(assets/liberte.jpg)", big:"Abracadabrantesque"},
   {id:"v5", rub:"Reportage", t:"Dans les coulisses du QG de campagne (le CDI, table du fond)", d:"11:20", bg:"url(assets/propagande.jpg)", big:"Le QG du CDI"},
   {id:"v6", rub:"Économie", t:"Pouvoir d'achat : où est passée la pluie de billets ?", d:"5:18", bg:"linear-gradient(135deg,#0A0A0A,#E10600)", cut:"assets/billets.webp", big:"La pluie de billets"},
-  {id:"v7", rub:"Enquête", t:"Kayou : un kayoux peut-il vraiment voter ? Notre enquête", d:"9:41", bg:"linear-gradient(135deg,#B7B7BE,#6c6c74)", kayou:true, big:"Kayou vote"}
+  {id:"v7", rub:"Enquête", t:"Kayoux : un kayoux peut-il vraiment voter ? Notre enquête", d:"9:41", bg:"linear-gradient(135deg,#B7B7BE,#6c6c74)", kayou:true, big:"Kayoux vote"}
 ];
-const NEWS = ["Helori en tête dans le sondage Kayoux","Bob Ketchup dément avoir démenti","Le ketchup divise la cantine","Kayou, mascotte, se tient prêt à voter","Gyven Studio publie un nouveau flyer","Le préau reste ouvert pendant la campagne","Le Groupe Kayoux détient maintenant cinq médias et un kayoux"];
+const NEWS = ["Helori en tête dans le sondage Kayoux","Bob Ketchup dément avoir démenti","Le ketchup divise la cantine","Kayoux, mascotte, se tient prêt à voter","Gyven Studio publie un nouveau flyer","Le préau reste ouvert pendant la campagne","Le Groupe Kayoux détient maintenant cinq médias et un kayoux"];
 const FACTS = [
   {q:"Helori est bg.", v:"vrai", w:"Vérifié par trois sources, dont lui-même."},
   {q:"Petit mais fort, c'est mesurable.", v:"vrai", w:"Hauteur : petite. Force : forte. Notre rédaction a mesuré au pif."},
   {q:"Kayoux Média est totalement impartial.", v:"faux", w:"Pas du tout. C'est même le sujet de la chaîne."},
   {q:"Les billets de la campagne sont de vrais billets.", v:"faux", w:"Ils sont issus d'un flyer. Ils ne s'échangent pas à la cantine."},
-  {q:"Le ketchup a sa place à la cantine.", v:"kayou", w:"Question ouverte. Un référendum est prévu pour trancher."}
+  {q:"Le ketchup a sa place à la cantine.", v:"kayoux", w:"Question ouverte. Un référendum est prévu pour trancher."}
 ];
 const AGENDA = [
   {d:"Rentrée", s:"Semaine 1", h:"Lancement de la campagne", p:"Premiers flyers à la sortie du portail, premières vidéos Kayoux Média.", tag:"Distribution"},
@@ -799,7 +799,7 @@ const FLYERS = [
   {n:1, rar:"commune", t:"Je vous guiderais par delà les flots", c:"Le flyer de la traversée. Le candidat regarde l'horizon, vous regardez le candidat. Note : il est de dos."},
   {n:2, rar:"commune", t:"Après le Panama, Cuba et l'Iran…", c:"Le flyer géopolitique. Le dernier destinataire de la phrase est la 1ère STAV."},
   {n:3, rar:"commune", t:"Pour plus de démocratie", c:"Bras croisés, pose de chef. La démocratie, c'est quand on dit oui au candidat."},
-  {n:4, rar:"rare", t:"En tant que Kayou de compagnie, je voterai Helori", c:"Premier témoignage d'un kayoux en faveur du candidat. Les yeux globuleux sont authentiques."},
+  {n:4, rar:"rare", t:"En tant que kayoux de compagnie, je voterai Helori", c:"Premier témoignage d'un kayoux en faveur du candidat. Les yeux globuleux sont authentiques."},
   {n:5, rar:"rare", t:"Pour un référendum sur le ketchup à la cantine", c:"Le flyer fondateur du programme. Le ketchup est au centre, le candidat s'appuie dessus."},
   {n:6, rar:"commune", t:"Pour des gamins heinnnn !!! Votez la démocratie", c:"Le flyer du candidat pensif. Il pense à vous, et au ketchup."},
   {n:7, rar:"shiny", t:"SHINY : Votez Helori", c:"Le flyer ultime, à l'emballage de brioche. Les bras ouverts, le look d'un gagnant. Édition shiny, très rare."}
@@ -929,7 +929,7 @@ $("#formSoutien").addEventListener("submit",e=>{
   });
 })();
 
-/* ============ VRAI OU KAYOU ============ */
+/* ============ VRAI OU KAYOUX ============ */
 (function(){
   const L={vrai:"Vrai",faux:"Faux",kayou:"Kayou"};
   $("#vk").innerHTML=FACTS.map((f,i)=>`<button type="button" data-i="${i}" data-v="?" aria-expanded="false"><span>${esc(f.q)}</span><span class="verdict">???</span></button>`).join("");
