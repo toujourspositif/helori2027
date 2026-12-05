@@ -710,7 +710,7 @@ section[id]{scroll-margin-top:72px}
     <div class="presse-grid">
       <article><h3 class="t-display">Interviews</h3><p>Helori répond aux questions de la presse libre, indépendante et sympathique. Les autres médias sont invités à se rapprocher de Kayoux Média.</p></article>
       <article><h3 class="t-display">Kit média</h3><p>Photos officielles du candidat (pointé du doigt, en costume, en tee-shirt), logo H27, palette rouge, noir et blanc, polices Anton et Montserrat.</p></article>
-      <article><h3 class="t-display">Contact</h3><p>Gyven studio, attaché de presse, répond aux demandes pendant la récréation. Pour toute urgence, trouver le candidat dans la cour.</p></article>
+      <article><h3 class="t-display">Contact</h3><p>Gyven studio, attaché de presse. Pour toute urgence, trouver le candidat au lycée ou quelque part. </p></article>
     </div>
   </div>
 </section>
@@ -984,7 +984,7 @@ $("#agList").innerHTML=AGENDA.map(a=>`<li class="ag"><div class="ag-date">${esc(
   $("#donBtn").addEventListener("click",()=>{
     cag+=n; store.set("h27_cag",cag); upd();
     const r=$("#recu"); r.hidden=false;
-    r.innerHTML=`<b>Reçu n° ${String(hash(String(cag)+n)%9000+1000)}</b><br>Merci pour ${n} kayoux${n>1?"x":""}. Il a été ajouté à la cagnotte de ton navigateur. Don non déductible des impôts, déductible de la cour de récré.`;
+    r.innerHTML=`<b>Reçu n° ${String(hash(String(cag)+n)%9000+1000)}</b><br>Merci pour vos ${n} kayoux${n>1?"x":""}. Il a été ajouté à la cagnotte de ton navigateur. Don non déductible des impôts, déductible de la pause.`;
   });
 })();
 
