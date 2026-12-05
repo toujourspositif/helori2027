@@ -975,7 +975,7 @@ $("#agList").innerHTML=AGENDA.map(a=>`<li class="ag"><div class="ag-date">${esc(
 /* ============ DONS EN kayoux ============ */
 (function(){
   let n=5, cag=store.get("h27_cag",0);
-  const upd=()=>{$("#cag").textContent=cag;$("#donN").textContent=n;$("#donBtn").lastChild.textContent=n>1?" cailloux":" caillou"};
+  const upd=()=>{$("#cag").textContent=cag;$("#donN").textContent=n;$("#donBtn").lastChild.textContent=n>1?" kayoux":" kayoux"};
   upd();
   $("#montants").addEventListener("click",e=>{
     const b=e.target.closest("button"); if(!b) return;
@@ -984,7 +984,7 @@ $("#agList").innerHTML=AGENDA.map(a=>`<li class="ag"><div class="ag-date">${esc(
   $("#donBtn").addEventListener("click",()=>{
     cag+=n; store.set("h27_cag",cag); upd();
     const r=$("#recu"); r.hidden=false;
-    r.innerHTML=`<b>Reçu n° ${String(hash(String(cag)+n)%9000+1000)}</b><br>Merci pour ${n} caillou${n>1?"x":""}. Il a été ajouté à la cagnotte de ton navigateur. Don non déductible des impôts, déductible de la cour de récré.`;
+    r.innerHTML=`<b>Reçu n° ${String(hash(String(cag)+n)%9000+1000)}</b><br>Merci pour ${n} kayoux${n>1?"x":""}. Il a été ajouté à la cagnotte de ton navigateur. Don non déductible des impôts, déductible de la cour de récré.`;
   });
 })();
 
