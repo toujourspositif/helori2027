@@ -1,0 +1,1000 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Helori 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept : un vrai site de candidat à la présidentielle, mais à l'échelle d'un lycée.
+   Bandes rouge / blanc / noir comme les flyers, gros titres Anton, pluie de billets,
+   et Kayou (le caillou aux yeux globuleux) dont les pupilles suivent le curseur.
+   Look unique assumé : pas de mode sombre. */
+:root{
+  --rouge:#E10600;
+  --rouge-vif:#FF2A1F;
+  --rouge-nuit:#8E0300;
+  --noir:#0A0A0A;
+  --blanc:#FFFFFF;
+  --ciment:#E6E6E9;
+  --ciment-fonce:#B7B7BE;
+  --bleu24:#1E88C0;
+  --rose24:#C2414D;
+  --focus:#0A0A0A;
+  --f-titre:'Anton','Impact','Haettenschweiler','Arial Narrow Bold',sans-serif;
+  --f-texte:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanc);color:var(--noir);font-family:var(--f-texte);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--noir);z-index:60}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.on-dark{--focus:#fff}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.band{padding-block:clamp(56px,9vw,112px);position:relative}
+section[id]{scroll-margin-top:72px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* typographie */
+.t-display{font-family:var(--f-titre);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em;text-wrap:balance}
+.h2{font-size:clamp(2.8rem,7vw,5.6rem)}
+.lede{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:60ch;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:.45em;font-size:.78rem;font-weight:700;padding:.35em .85em;border-radius:99px;background:var(--noir);color:var(--blanc);letter-spacing:.02em}
+.pill.rouge{background:var(--rouge)}
+.pill.blanc{background:var(--blanc);color:var(--noir)}
+.pill.ligne{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;cursor:pointer;text-decoration:none;font-family:var(--f-titre);text-transform:uppercase;font-size:1.25rem;letter-spacing:.04em;line-height:1;padding:.95em 1.5em;border-radius:6px;transition:transform .12s ease,box-shadow .12s ease,background .12s}
+.btn:active{transform:translateY(2px)}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 4px 0 var(--rouge-nuit)}
+.btn-rouge:hover{background:var(--rouge-vif)}
+.btn-blanc{background:#fff;color:var(--noir);box-shadow:0 4px 0 var(--noir)}
+.btn-noir{background:var(--noir);color:#fff;box-shadow:0 4px 0 #444}
+.btn-ligne{background:transparent;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
+.btn-sm{font-size:1rem;padding:.8em 1.1em}
+
+/* barre du haut + en-tête */
+.topbar{background:var(--noir);color:#fff;font-size:.8rem;font-weight:600}
+.topbar .wrap{display:flex;gap:16px;justify-content:space-between;align-items:center;padding-block:8px;flex-wrap:wrap}
+.topbar b{color:var(--rouge-vif)}
+.live{display:inline-flex;align-items:center;gap:.5em;text-decoration:none}
+.live i{width:.6em;height:.6em;border-radius:50%;background:var(--rouge-vif);animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.15}}
+.header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#fff;border-bottom:4px solid var(--rouge)}
+.header .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo-mark{width:46px;height:46px;border-radius:50%;background:var(--rouge);color:#fff;display:grid;place-items:center;font-family:var(--f-titre);font-size:1.25rem;letter-spacing:.01em;box-shadow:0 3px 0 var(--noir)}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.logo-txt b{font-family:var(--f-titre);font-weight:400;font-size:1.6rem;text-transform:uppercase}
+.logo-txt span{font-size:.68rem;font-weight:600;color:#555;margin-top:3px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{font-weight:700;font-size:.9rem;text-decoration:none;padding:.55em .8em;border-radius:6px}
+.nav a:hover{background:var(--ciment)}
+.head-cta{display:flex;gap:10px;align-items:center}
+.menu-btn{display:none;background:var(--noir);color:#fff;border:0;border-radius:6px;padding:.7em 1em;font-weight:700;cursor:pointer}
+@media (max-width:1020px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:4px solid var(--rouge);flex-direction:column;align-items:stretch;padding:8px var(--gutter-r) 14px var(--gutter-l)}
+  .nav.open{display:flex}
+  .nav a{padding:.9em .6em;font-size:1rem}
+  .menu-btn{display:block}
+  .head-cta .btn-sm.hide-s{display:none}
+}
+@media (max-width:420px){.logo-txt span{display:none}}
+
+/* hero */
+.hero{background:var(--rouge);color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:url("assets/skyline.jpg") center/cover;mix-blend-mode:multiply;opacity:.55;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(225,6,0,0) 40%,var(--rouge-nuit) 130%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);align-items:end;gap:0 24px;padding-top:clamp(36px,6vw,72px)}
+.hero-copy{padding-bottom:clamp(36px,6vw,72px);position:relative;z-index:3}
+.hero-kicker{display:inline-block;background:#fff;color:var(--rouge);font-weight:800;font-size:.9rem;padding:.4em .9em;margin-bottom:18px}
+.hero h1{font-size:clamp(5.2rem,17vw,15.5rem);line-height:.82;display:flex;flex-direction:column;margin-left:-.02em}
+.hero h1 span:nth-child(2){color:#fff;-webkit-text-stroke:0}
+.hero-slogan{font-family:var(--f-titre);text-transform:uppercase;font-size:clamp(1.8rem,4vw,3rem);margin-top:18px;line-height:1}
+.hero-slogan b{background:var(--noir);padding:0 .25em;font-weight:400;display:inline-block;transform:rotate(-2deg)}
+.hero-sub{margin-top:16px;max-width:46ch;font-weight:600;font-size:1.05rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.hero-stats{display:flex;gap:10px 28px;flex-wrap:wrap;margin:30px 0 0;padding:0;list-style:none}
+.hero-stats li{display:flex;flex-direction:column;border-left:4px solid #fff;padding-left:12px}
+.hero-stats strong{font-family:var(--f-titre);font-weight:400;font-size:2.4rem;line-height:1}
+.hero-stats span{font-size:.78rem;font-weight:600;max-width:20ch}
+.hero-visual{position:relative;align-self:end;z-index:2;min-height:300px}
+.hero-man{width:min(100%,520px);margin-left:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));position:relative;z-index:2}
+.bill{position:absolute;top:-30%;width:clamp(90px,14vw,190px);pointer-events:none;z-index:3;animation:fall linear infinite}
+.bill:nth-of-type(1){left:2%;animation-duration:9s;animation-delay:-2s}
+.bill:nth-of-type(2){left:38%;animation-duration:12s;animation-delay:-7s;width:clamp(70px,10vw,140px)}
+.bill:nth-of-type(3){left:70%;animation-duration:10s;animation-delay:-4s}
+.bill:nth-of-type(4){left:86%;animation-duration:14s;animation-delay:-10s;width:clamp(60px,8vw,110px)}
+@keyframes fall{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(160vh) rotate(38deg)}}
+.hero-kayou{position:absolute;left:-6%;bottom:2%;width:clamp(90px,13vw,150px);z-index:4;transform:rotate(-6deg)}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{min-height:0;margin-top:-24px}
+  .hero-man{width:min(78%,380px)}
+  .hero-kayou{left:4%}
+}
+
+/* bandeau défilant */
+.ticker{background:var(--noir);color:#fff;overflow:hidden;border-block:4px solid #fff;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:scroll 28s linear infinite}
+.ticker span{font-family:var(--f-titre);text-transform:uppercase;font-size:clamp(1.4rem,3vw,2.2rem);padding:.35em .6em;line-height:1}
+.ticker span:nth-child(even){color:var(--rouge-vif)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* soutien */
+.soutien{background:var(--ciment)}
+.soutien-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.form{display:grid;gap:14px;margin-top:26px;max-width:520px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:.9rem}
+.field input[type=text],.field select{width:100%;padding:.9em 1em;border:3px solid var(--noir);border-radius:6px;background:#fff;font-weight:600}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;font-weight:500}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--rouge);flex:none}
+.form-note{font-size:.8rem;color:#444}
+.goal{margin-top:22px;max-width:520px}
+.goal-bar{height:16px;background:#fff;border:3px solid var(--noir);border-radius:99px;overflow:hidden}
+.goal-bar i{display:block;height:100%;background:var(--rouge);width:1.4%;transition:width .5s ease}
+.goal p{font-size:.84rem;font-weight:600;margin-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){.soutien-grid,.dons-grid{grid-template-columns:minmax(0,1fr)}.dons-kayou{max-width:320px}}
+/* carte de soutien */
+.carte-wrap{display:grid;justify-items:center;gap:14px;perspective:900px}
+.carte{width:min(100%,340px);aspect-ratio:5/7;position:relative;background:linear-gradient(180deg,var(--rouge) 0%,#b80500 100%);color:#fff;border-radius:10px;overflow:hidden;box-shadow:0 26px 34px -18px rgba(0,0,0,.55),0 0 0 6px #fff;transform:rotate(1.5deg);transition:transform .25s}
+.carte:hover{transform:rotate(0) scale(1.02)}
+.carte-photo{position:absolute;inset:18% 0 22%;background:url("assets/skyline.jpg") center/cover;filter:grayscale(1) contrast(1.05)}
+.carte-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--rouge) 0%,rgba(225,6,0,0) 30%,rgba(225,6,0,0) 60%,var(--rouge) 100%)}
+.carte img.cut{position:absolute;bottom:20%;left:50%;width:78%;transform:translateX(-50%);z-index:2}
+.carte-top{position:absolute;top:0;left:0;right:0;padding:10px 14px;z-index:3;text-align:center}
+.carte-top small{display:block;font-size:.66rem;font-weight:700}
+.carte-nom{font-family:var(--f-titre);text-transform:uppercase;font-size:2rem;line-height:1;margin-top:4px;overflow-wrap:anywhere}
+.carte-bas{position:absolute;bottom:0;left:0;right:0;padding:0 14px 10px;z-index:3}
+.carte-bas strong{display:block;font-family:var(--f-titre);font-weight:400;font-size:2.7rem;line-height:.95;text-transform:uppercase}
+.carte-meta{display:flex;justify-content:space-between;font-size:.64rem;font-weight:700;margin-top:4px}
+.carte[data-rar="shiny"]::after{content:"";position:absolute;inset:0;z-index:4;background:conic-gradient(from 0deg at 50% 50%,#ff004c,#ffb300,#2cff7a,#00c8ff,#a64bff,#ff004c);mix-blend-mode:color-dodge;opacity:.5;animation:holo 5s linear infinite;pointer-events:none}
+@keyframes holo{to{filter:hue-rotate(360deg)}}
+.carte[data-rar="rare"]{box-shadow:0 26px 34px -18px rgba(0,0,0,.55),0 0 0 6px #ffd166}
+
+/* le candidat */
+.candidat{background:#fff}
+.candidat-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{position:sticky;top:96px;background:var(--ciment);border-bottom:10px solid var(--rouge);display:grid;justify-items:center;overflow:hidden}
+.portrait::before{content:"";position:absolute;inset:0;background:url("assets/skyline.jpg") center/cover;opacity:.7;filter:grayscale(1)}
+.portrait img{position:relative;width:88%}
+.portrait figcaption{position:absolute;left:0;bottom:0;background:var(--noir);color:#fff;font-weight:700;font-size:.78rem;padding:.5em .9em;z-index:2}
+.cv{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:0;border-top:3px solid var(--noir)}
+.cv li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--ciment-fonce)}
+.cv strong{font-family:var(--f-titre);font-weight:400;font-size:1.3rem;text-transform:uppercase;color:var(--rouge)}
+.lettre{margin-top:48px;background:var(--noir);color:#fff;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.lettre-img{background:url("assets/propagande.jpg") center/cover;min-height:260px}
+.lettre-txt{padding:clamp(22px,4vw,44px);display:grid;gap:14px;align-content:start}
+.lettre-txt h3{font-size:clamp(2rem,4vw,3rem)}
+.lettre-txt p{font-size:.98rem;max-width:58ch}
+.sign{font-family:var(--f-titre);font-size:1.6rem;text-transform:uppercase;color:var(--rouge-vif)}
+@media (max-width:860px){
+  .candidat-grid,.lettre{grid-template-columns:minmax(0,1fr)}
+  .portrait{position:relative;top:0;max-width:420px}
+  .cv li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+
+/* épisodes / parcours de campagne */
+.parcours{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ep{min-width:0;display:flex;flex-direction:column;min-height:100%;border:4px solid var(--noir);background:#fff}
+.ep-head{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--noir);color:#fff;font-weight:700;font-size:.82rem}
+.ep-body{padding:18px 16px 20px;display:grid;gap:10px;flex:1;align-content:start}
+.ep h3{font-size:2rem}
+.ep p{font-size:.92rem}
+.ep-vis{aspect-ratio:16/9;position:relative;overflow:hidden;border-bottom:4px solid var(--noir)}
+.ep1 .ep-vis{background:#000;display:flex;gap:10px;align-items:center;padding:0 18px 0 0}
+.ep1 .bars{align-self:stretch;width:46px;background:linear-gradient(180deg,var(--bleu24),var(--rose24));opacity:.9;margin-right:6px}
+.ep1 .bars+.bars{width:26px;opacity:.55}
+.ep1 .ep-vis b{color:#fff;font-weight:700;font-size:clamp(.85rem,1.6vw,1.05rem);line-height:1.2;max-width:46%;position:relative;z-index:2}
+.ep1 .ep-vis img{position:absolute;right:0;bottom:0;height:92%;width:auto;max-width:none}
+.ep2 .ep-vis{display:flex;justify-content:center;align-items:center;gap:6px;background:var(--ciment)}
+.ep2 .ep-vis img{height:84%;width:auto;max-width:none;box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.ep3 .ep-vis{background:var(--noir);display:grid;place-items:center}
+.ep3 .ep-vis span{font-family:var(--f-titre);font-size:clamp(1.8rem,5vw,2.6rem);color:#fff;text-transform:uppercase;line-height:.95;text-align:center}
+.ep3 .ep-vis span em{font-style:normal;color:var(--rouge-vif)}
+@media (max-width:900px){.parcours{grid-template-columns:minmax(0,1fr)}}
+.archives{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.archives figure{margin:0;position:relative;background:#000}
+.archives img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;max-height:520px}
+.archives figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);color:#fff;font-weight:700;font-size:.9rem}
+@media (max-width:520px){.archives{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* programme */
+.programme{background:var(--rouge);color:#fff}
+.programme .lede{margin-top:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}
+.chip{border:3px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:.5em 1.1em;font-weight:700;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:#fff;color:var(--rouge)}
+.mesures{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.mesure{background:#fff;color:var(--noir);padding:18px 18px 20px;display:grid;gap:8px;align-content:start;border-bottom:8px solid var(--noir)}
+.mesure-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mesure-n{font-family:var(--f-titre);font-size:3rem;line-height:.9;color:var(--rouge)}
+.mesure h3{font-size:1.12rem;font-weight:800;line-height:1.25}
+.mesure p{font-size:.9rem}
+.mesure[hidden]{display:none}
+.chiffrage{margin-top:44px;background:var(--noir);padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.chiffrage h3{font-size:clamp(2rem,4vw,3.2rem)}
+.chiffrage table{width:100%;border-collapse:collapse;font-size:.92rem}
+.chiffrage th,.chiffrage td{text-align:left;padding:.65em .4em;border-bottom:1px solid #444;font-variant-numeric:tabular-nums}
+.chiffrage td:last-child,.chiffrage th:last-child{text-align:right}
+.chiffrage tfoot td{font-weight:800;color:var(--rouge-vif);border-bottom:0;font-size:1.05rem}
+@media (max-width:820px){.chiffrage{grid-template-columns:minmax(0,1fr)}}
+
+/* Kayoux Média */
+.media{background:var(--noir);color:#fff}
+.media-head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.k-logo{display:flex;align-items:stretch;font-family:var(--f-titre);text-transform:uppercase;line-height:1;font-size:clamp(2.4rem,7vw,4.6rem)}
+.k-logo .a{background:#fff;color:var(--noir);padding:.12em .25em .08em}
+.k-logo .b{background:var(--rouge);color:#fff;padding:.12em .25em .08em}
+.media-head .lede{max-width:52ch;color:#e8e8e8}
+.une{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:36px}
+.une-main{position:relative;aspect-ratio:16/9;background:#222 url("assets/propagande.jpg") center/cover;border:0;padding:0;cursor:pointer;text-align:left;color:#fff;overflow:hidden;min-width:0}
+.une-main::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.2) 55%,rgba(0,0,0,.8))}
+.une-main .direct{position:absolute;top:12px;left:12px;z-index:2}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--rouge);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,255,255,.9);z-index:2;transition:transform .15s}
+.une-main:hover .play,.vid:hover .play{transform:scale(1.08)}
+.play::after{content:"";border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff;margin-left:6px}
+.chyron{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid}
+.chyron .l1{background:var(--rouge);font-family:var(--f-titre);text-transform:uppercase;font-size:clamp(1.1rem,2.6vw,1.9rem);line-height:1;padding:.4em .6em;width:max-content;max-width:94%}
+.chyron .l2{background:#fff;color:var(--noir);font-weight:800;font-size:clamp(.78rem,1.6vw,1.05rem);padding:.4em .7em;width:max-content;max-width:98%}
+.une-side{display:grid;gap:12px;align-content:start}
+.une-side h3{font-size:2rem}
+.dernieres{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.dernieres li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #333;font-size:.9rem;font-weight:600}
+.dernieres time{font-family:var(--f-titre);color:var(--rouge-vif);font-size:1.1rem}
+.news-ticker{margin-top:18px;background:#fff;color:var(--noir);overflow:hidden;white-space:nowrap;display:flex;align-items:stretch}
+.news-ticker .tag{background:var(--rouge);color:#fff;font-family:var(--f-titre);text-transform:uppercase;padding:.55em 1em;flex:none;z-index:1;font-size:1.05rem}
+.news-ticker .tk{overflow:hidden;flex:1}
+.news-ticker .tk div{display:inline-flex;animation:scroll 50s linear infinite}
+.news-ticker .tk span{padding:.65em 1.6em;font-weight:700;font-size:.86rem}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px 16px;margin-top:40px}
+.vid{background:none;border:0;padding:0;text-align:left;color:#fff;cursor:pointer;display:grid;gap:10px;align-content:start}
+.thumb{position:relative;aspect-ratio:16/9;background-color:#222;background-size:cover;background-position:center;overflow:hidden}
+.thumb .cut{position:absolute;bottom:0;right:4%;height:100%;width:auto;max-width:none}
+.thumb .play{width:54px;height:54px;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.thumb .play::after{border-width:10px 0 10px 17px;margin-left:4px}
+.thumb .dur{position:absolute;right:8px;bottom:8px;background:#000;font-size:.72rem;font-weight:700;padding:.15em .5em;z-index:2}
+.thumb .rub{position:absolute;left:0;top:10px;background:var(--rouge);font-weight:800;font-size:.72rem;padding:.25em .7em;z-index:2}
+.thumb .big{position:absolute;left:10px;right:10px;bottom:10px;font-family:var(--f-titre);text-transform:uppercase;font-size:1.5rem;line-height:1;z-index:2;text-shadow:0 2px 0 #000}
+.vid h3{font-size:1rem;font-weight:700;line-height:1.3}
+.vid small{color:#b9b9b9;font-size:.78rem;font-weight:600}
+.media-sub{margin-top:72px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.media-sub h3{font-size:clamp(2rem,4vw,3rem);margin-bottom:6px}
+.media-sub .lede{font-size:.98rem;color:#d9d9d9}
+@media (max-width:900px){.une,.media-sub{grid-template-columns:minmax(0,1fr)}}
+/* vrai ou kayou */
+.vk{display:grid;gap:10px;margin-top:20px}
+.vk button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:#161616;color:#fff;border:2px solid #fff;padding:14px 16px;cursor:pointer;font-weight:700;font-size:.95rem}
+.vk button:hover{background:#222}
+.verdict{font-family:var(--f-titre);text-transform:uppercase;font-size:1.05rem;padding:.25em .7em;background:#333;color:#aaa;min-width:6.5em;text-align:center;transform:rotate(-3deg)}
+.vk button[data-v="vrai"] .verdict{background:#1f9d4d;color:#fff}
+.vk button[data-v="faux"] .verdict{background:var(--rouge);color:#fff}
+.vk button[data-v="kayou"] .verdict{background:#fff;color:var(--noir)}
+.vk .why{grid-column:1/-1;font-weight:500;font-size:.86rem;color:#d9d9d9}
+/* sondage */
+.sondage{background:#161616;border:2px solid #fff;padding:20px}
+.sondage h4{font-weight:800;font-size:1.02rem}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{position:relative;background:#000;border:2px solid #fff;color:#fff;text-align:left;padding:.8em 1em;font-weight:700;cursor:pointer;overflow:hidden;display:flex;justify-content:space-between;gap:10px}
+.opt i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--rouge);transition:width .6s cubic-bezier(.2,.8,.2,1);z-index:0}
+.opt span{position:relative;z-index:1}
+.sondage .fine{font-size:.74rem;color:#a8a8a8;margin-top:12px;font-weight:500}
+.metre{margin-top:18px;display:flex;align-items:center;gap:14px;font-size:.84rem;font-weight:700}
+.metre svg{width:120px;flex:none}
+.possede{margin-top:72px;border-top:4px solid #fff;padding-top:26px;display:grid;gap:14px}
+.possede .logos{display:flex;gap:10px 14px;flex-wrap:wrap}
+.possede .logos span{font-family:var(--f-titre);text-transform:uppercase;font-size:1.3rem;border:2px solid #fff;padding:.25em .7em;line-height:1.1}
+.possede p{font-size:.86rem;color:#cfcfcf;max-width:75ch}
+
+/* flyers */
+.flyers{background:var(--ciment);overflow:hidden;isolation:isolate}
+.flyers::before{content:"";position:absolute;inset:0;background:url("assets/skyline.jpg") center/cover;opacity:.35;z-index:-1;filter:grayscale(1)}
+.flyers-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.collec{display:flex;align-items:center;gap:12px;font-weight:800}
+.collec b{font-family:var(--f-titre);font-weight:400;font-size:2.6rem;line-height:1}
+.grid-fly{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,215px),1fr));gap:26px 18px;margin-top:40px}
+.fly{background:none;border:0;padding:0;cursor:pointer;display:grid;gap:10px;text-align:left;perspective:700px}
+.fly-img{position:relative;aspect-ratio:560/792;box-shadow:0 22px 22px -16px rgba(0,0,0,.6);transition:transform .2s ease;overflow:hidden;background:var(--rouge)}
+.fly-img img{width:100%;height:100%;object-fit:cover}
+.fly:hover .fly-img{transform:translateY(-6px) rotate(-1.2deg)}
+.fly[data-rar="shiny"] .fly-img::after{content:"";position:absolute;inset:0;background:conic-gradient(from 20deg at 50% 50%,#ff004c,#ffb300,#2cff7a,#00c8ff,#a64bff,#ff004c);mix-blend-mode:color-dodge;opacity:.45;animation:holo 5s linear infinite}
+.fly b{font-weight:800;font-size:.86rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fly-info{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.k-dialog{border:0;padding:0;background:transparent;max-width:min(94vw,860px);width:100%;overflow:visible}
+.k-dialog::backdrop{background:rgba(0,0,0,.8)}
+.dlg{background:#fff;color:var(--noir);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);max-height:88vh;overflow:auto}
+.dlg img{width:100%;height:100%;object-fit:cover;max-height:80vh}
+.dlg .txt{padding:24px;display:grid;gap:12px;align-content:start}
+.dlg h3{font-size:2.4rem}
+.dlg .close{justify-self:start}
+.dlg-video{display:block;background:var(--noir);color:#fff;padding:clamp(22px,5vw,44px);max-width:560px;margin:auto;display:grid;gap:14px}
+.dlg-video h3{font-size:2.2rem}
+@media (max-width:640px){.dlg{grid-template-columns:minmax(0,1fr)}.dlg img{max-height:46vh}}
+
+/* liberté */
+.liberte{position:relative;background:var(--noir);color:#fff;overflow:hidden;isolation:isolate}
+.liberte::before{content:"";position:absolute;inset:0;background:url("assets/liberte.jpg") center/cover;opacity:.85;z-index:-2}
+.liberte::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.1) 60%);z-index:-1}
+.liberte-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:24px}
+.liberte h2{font-size:clamp(3.2rem,10vw,8.5rem);line-height:.88}
+.liberte h2 span{display:block;color:var(--rouge-vif)}
+.liberte p{margin-top:18px;max-width:46ch;font-weight:600}
+.liberte img.pt{width:min(100%,380px);margin:0 0 -112px auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.6))}
+.liberte .band{padding-bottom:0}
+.liberte .liberte-grid{padding-bottom:0}
+@media (max-width:760px){.liberte-grid{grid-template-columns:minmax(0,1fr)}.liberte img.pt{width:70%;margin:0 auto -90px}}
+
+/* agenda */
+.agenda{background:#fff}
+.ag-list{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:0;border-top:4px solid var(--noir)}
+.ag{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:2px solid var(--noir)}
+.ag-date{font-family:var(--f-titre);text-transform:uppercase;font-size:1.9rem;line-height:1;color:var(--rouge)}
+.ag-date small{display:block;font-family:var(--f-texte);font-weight:700;font-size:.74rem;color:#444;margin-top:5px}
+.ag h3{font-size:1.25rem;font-weight:800;line-height:1.25}
+.ag p{font-size:.9rem;margin-top:2px;max-width:60ch}
+@media (max-width:760px){.ag{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* dons */
+.dons{background:var(--noir);color:#fff}
+.dons-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.montants{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+.montants button{background:transparent;color:#fff;border:3px solid #fff;padding:.7em 1.1em;font-family:var(--f-titre);font-size:1.3rem;text-transform:uppercase;cursor:pointer;border-radius:6px}
+.montants button[aria-pressed="true"]{background:#fff;color:var(--noir)}
+.recu{margin-top:18px;background:#fff;color:var(--noir);padding:16px 18px;max-width:470px;font-size:.9rem;font-weight:600;border-left:10px solid var(--rouge)}
+.cagnotte{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.cagnotte b{font-family:var(--f-titre);font-size:3.4rem;font-weight:400;line-height:1;color:var(--rouge-vif)}
+.dons-kayou{display:grid;place-items:center;position:relative}
+.dons-kayou .kayou{width:min(100%,300px)}
+.can{position:absolute;bottom:8%;right:8%;width:min(34%,110px);aspect-ratio:3/5;background:var(--rouge);border:4px solid #fff;border-radius:10px 10px 14px 14px;display:grid;place-items:center;font-family:var(--f-titre);text-transform:uppercase;text-align:center;line-height:1;font-size:1.05rem}
+
+/* presse + pied */
+.presse{background:var(--ciment)}
+.presse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.presse-grid article{background:#fff;padding:20px;border-bottom:8px solid var(--rouge);display:grid;gap:8px;align-content:start}
+.presse-grid h3{font-size:1.5rem}
+.presse-grid p{font-size:.9rem}
+@media (max-width:820px){.presse-grid{grid-template-columns:minmax(0,1fr)}}
+.footer{background:var(--noir);color:#fff;padding-block:56px 40px;border-top:8px solid var(--rouge)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+.footer h4{font-family:var(--f-titre);font-weight:400;font-size:1.3rem;text-transform:uppercase;margin-bottom:10px}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.88rem;font-weight:500}
+.footer a{text-decoration:none;color:#ddd}
+.footer a:hover{color:#fff;text-decoration:underline}
+.footer .logo-txt span{color:#aaa}
+.foot-kayou{width:96px;margin-top:16px}
+.legal{margin-top:36px;border-top:1px solid #333;padding-top:20px;font-size:.78rem;color:#b5b5b5;display:grid;gap:8px;max-width:110ch}
+@media (max-width:820px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid>:first-child{grid-column:1/-1}}
+
+/* biscuits */
+.cookies{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;color:var(--noir);border-top:6px solid var(--rouge);padding:14px var(--gutter-r) calc(14px + env(safe-area-inset-bottom,0px)) var(--gutter-l);display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.cookies[hidden]{display:none}
+.cookies p{font-size:.85rem;font-weight:600;max-width:78ch}
+.cookies div{display:flex;gap:10px;flex-wrap:wrap}
+
+/* kayou */
+.kayou{display:block;overflow:visible}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bill,.ticker-track,.news-ticker .tk div,.live i,.carte[data-rar="shiny"]::after,.fly[data-rar="shiny"] .fly-img::after{animation:none}
+  .bill{top:6%}
+}
+</style>
+
+<div class="topbar on-dark">
+  <div class="wrap">
+    <span>Élection des délégués 2027-2028 &middot; <b id="jours">J-297</b> avant la rentrée</span>
+    <a class="live" href="#media" style="color:#fff"><i></i> Kayoux Média en direct</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Helori 2027, accueil">
+      <span class="logo-mark" aria-hidden="true">H27</span>
+      <span class="logo-txt"><b>Helori</b><span>Le Dantec Anhalt &middot; Délégué 2027-2028</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#candidat">Le candidat</a>
+      <a href="#programme">Programme</a>
+      <a href="#media">Kayoux Média</a>
+      <a href="#flyers">Flyers</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#presse">Presse</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-ligne btn-sm hide-s" href="#dons" style="color:var(--noir)">Faire un don</a>
+      <a class="btn btn-rouge btn-sm" href="#soutien">Je soutiens</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero on-dark" id="accueil">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker">La présidentielle du lycée &middot; élection de délégués 2027-2028</p>
+      <h1 class="t-display"><span>Votez</span><span>Helori</span></h1>
+      <p class="hero-slogan">Petit mais <b>fort</b>.</p>
+      <p class="hero-sub">Candidat à la délégation de classe. Suppléant : Mellec. Un programme, un média, une cantine avec du ketchup.</p>
+      <div class="cta-row">
+        <a class="btn btn-blanc" href="#soutien">Je soutiens</a>
+        <a class="btn btn-ligne" href="#programme">Voir le programme</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong id="nbSoutiens">2</strong><span>soutiens, dont le candidat et son suppléant</span></li>
+        <li><strong>14</strong><span>mesures pour la classe et le lycée</span></li>
+        <li><strong>7/7</strong><span>flyers à collectionner</span></li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <img class="bill" src="assets/billets.webp" alt="" aria-hidden="true">
+      <img class="bill" src="assets/billets.webp" alt="" aria-hidden="true">
+      <img class="bill" src="assets/billets.webp" alt="" aria-hidden="true">
+      <img class="bill" src="assets/billets.webp" alt="" aria-hidden="true">
+      <img class="hero-man" src="assets/helori-costume.webp" alt="Helori Le Dantec Anhalt en costume noir">
+      <div class="hero-kayou" data-kayou></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker on-dark" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- SOUTIEN -->
+<section class="band soutien" id="soutien">
+  <div class="wrap soutien-grid">
+    <div>
+      <p class="pill rouge">Candidature validée (par lui-même)</p>
+      <h2 class="t-display h2" style="margin-top:16px">Je soutiens Helori</h2>
+      <p class="lede" style="margin-top:16px">Rejoins le mouvement. Entre ton prénom, reçois ta carte de soutien numérotée et montre-la à ta classe. Certaines cartes sont rares, une sur vingt est shiny.</p>
+      <form class="form" id="formSoutien" novalidate>
+        <div class="field">
+          <label for="prenom">Ton prénom</label>
+          <input type="text" id="prenom" name="prenom" maxlength="14" autocomplete="off" placeholder="Camille" value="">
+        </div>
+        <div class="field">
+          <label for="classe">Ta classe</label>
+          <select id="classe" name="classe">
+            <option>Seconde</option><option>Première</option><option selected>Terminale</option><option>Prof, surveillant ou parent</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="ok" checked> <span>J'ai lu le programme, je n'ai pas de questions et je trouve Helori bg.</span></label>
+        <button class="btn btn-rouge" type="submit">Je soutiens</button>
+        <p class="form-note" id="formNote">Aucune donnée n'est envoyée. Ta carte se génère ici, dans ton navigateur. Fais une capture d'écran pour la partager.</p>
+      </form>
+      <div class="goal">
+        <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2" aria-label="Objectif de soutiens"><i id="goalBar"></i></div>
+        <p><span><b id="goalN">2</b> soutiens</span><span>Objectif : une voix par élève, plus une</span></p>
+      </div>
+    </div>
+    <div class="carte-wrap">
+      <div class="carte" id="carte" data-rar="commune" aria-live="polite">
+        <div class="carte-top"><small>élection de délégués 2027-2028</small><div class="carte-nom" id="carteNom">Camille vote</div></div>
+        <div class="carte-photo"></div>
+        <img class="cut" src="assets/helori-doigt.webp" alt="">
+        <div class="carte-bas"><strong>Votez<br>Helori</strong><div class="carte-meta"><span id="carteRar">Commune &middot; exemple</span><span id="carteNum">n° 0042</span></div></div>
+      </div>
+      <p class="form-note" style="text-align:center">Carte d'exemple. Entre ton prénom pour générer la tienne.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LE CANDIDAT -->
+<section class="band candidat" id="candidat">
+  <div class="wrap">
+    <div class="candidat-grid">
+      <figure class="portrait" style="margin:0">
+        <img src="assets/helori-doigt.webp" alt="Helori pointe le doigt vers vous" loading="lazy">
+        <figcaption>Ce regard vous suit. Votez.</figcaption>
+      </figure>
+      <div>
+        <p class="pill">Le candidat</p>
+        <h2 class="t-display h2" style="margin-top:14px">Helori Le Dantec Anhalt</h2>
+        <p class="lede" style="margin-top:18px">Petit mais fort, bg de profession, toujours à l'écoute des élèves. Troisième campagne, premier média. Son suppléant, Mellec, relit les discours et gère les relations avec la presse (c'est le même groupe).</p>
+        <ul class="cv">
+          <li><strong>Devise</strong><span>Petit mais FORT !!!</span></li>
+          <li><strong>Suppléant</strong><span>Mellec, pressenti Premier ministre dès le premier conseil de classe.</span></li>
+          <li><strong>Méthode</strong><span>Écouter, relayer, répondre. La parole d'abord. Les mains restent dans les poches.</span></li>
+          <li><strong>Mascotte</strong><span>Kayou, un caillou à yeux globuleux, vote pour Helori depuis 2026.</span></li>
+          <li><strong>Atelier</strong><span>Gyven Studio, qui signe les affiches, les flyers et ce site.</span></li>
+        </ul>
+        <div class="lettre">
+          <div class="lettre-img" role="img" aria-label="Affiche de propagande avec Helori les bras levés devant la foule"></div>
+          <div class="lettre-txt on-dark">
+            <h3 class="t-display">Lettre aux électeurs de la classe</h3>
+            <p>Chers camarades, beaucoup me demandent pourquoi je me présente encore. La réponse tient en trois mots : parce que ça change. Pour de vrai.</p>
+            <p>Depuis trois campagnes, je distribue des flyers, je pose pour des affiches et je défends des causes que personne n'ose défendre, comme le ketchup à la cantine. Cette année, je passe à l'étape supérieure : un site, un média, un programme.</p>
+            <p>Je ne vous promets pas la lune. Je vous promets un caillou : petit, solide et à l'écoute. Vive la classe, vive le lycée, vive Kayoux Média.</p>
+            <p class="sign">Helori</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="parcours" id="parcours">
+      <article class="ep ep1">
+        <div class="ep-vis"><span class="bars"></span><span class="bars"></span><b>Pourquoi voter pour ce bg ?</b><img src="assets/helori-costume.webp" alt="" loading="lazy"></div>
+        <div class="ep-head"><span>Campagne 2024-2025</span><span class="pill rouge">Archives</span></div>
+        <div class="ep-body"><h3 class="t-display">La présentation</h3><p>Une présentation sombre, des bandes bleu et rouge et huit raisons de voter, dont « privilégiera la parole (aux mains) ». Avec en bonus deux photos d'archives de la période dépression.</p></div>
+      </article>
+      <article class="ep ep2">
+        <div class="ep-vis"><img src="assets/flyer1.jpg" alt="" loading="lazy"><img src="assets/flyer5.jpg" alt="" loading="lazy"><img src="assets/flyer7.jpg" alt="" loading="lazy"></div>
+        <div class="ep-head"><span>Campagne 2026-2027</span><span class="pill rouge">Imprimée</span></div>
+        <div class="ep-body"><h3 class="t-display">Les flyers à collectionner</h3><p>Sept flyers numérotés, imprimés et distribués par le candidat lui-même dans son lycée. Le dernier est shiny. Vous les retrouvez plus bas.</p></div>
+      </article>
+      <article class="ep ep3">
+        <div class="ep-vis"><span>Kayoux<br><em>Média</em></span></div>
+        <div class="ep-head"><span>Campagne 2027-2028</span><span class="pill rouge">En cours</span></div>
+        <div class="ep-body"><h3 class="t-display">La campagne numérique</h3><p>Un site de campagne, un média satirique, des vidéos d'actualité et une élection traitée comme une présidentielle. Vous êtes ici.</p></div>
+      </article>
+    </div>
+    <div class="archives">
+      <figure><img src="assets/depression-1.jpg" alt="Helori sous la pluie, le visage dans la main"><figcaption>Archives 2024 : « La dépression », épisode 1</figcaption></figure>
+      <figure><img src="assets/depression-2.jpg" alt="Helori serrant un grand arbre dans ses bras"><figcaption>Archives 2024 : « La dépression », épisode 2 (le Plan Séquoia commence ici)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="band programme on-dark" id="programme">
+  <div class="wrap">
+    <p class="pill blanc">Programme 2027-2028</p>
+    <h2 class="t-display h2" style="margin-top:14px">L'avenir en cantine</h2>
+    <p class="lede">Quatorze mesures, classées par thème. Chacune est applicable dans le cadre du rôle de délégué, sauf celles qui ne le sont pas.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer les mesures par thème"></div>
+    <div class="mesures" id="mesures"></div>
+    <div class="chiffrage">
+      <div>
+        <h3 class="t-display">Chiffrage du programme</h3>
+        <p style="margin-top:10px;font-size:.92rem;font-weight:500">Le compte de campagne sera déposé auprès de la Commission nationale des comptes de campagne du lycée (CNCCL). Il est vide, ce qui simplifie l'audit.</p>
+      </div>
+      <table>
+        <thead><tr><th>Poste</th><th>Coût</th></tr></thead>
+        <tbody>
+          <tr><td>Boîte à idées</td><td>1 boîte</td></tr>
+          <tr><td>Référendum ketchup</td><td>1 sachet</td></tr>
+          <tr><td>Négociation New York et Tokyo</td><td>Plusieurs mails</td></tr>
+          <tr><td>Plan Séquoia</td><td>Des câlins</td></tr>
+          <tr><td>Kayoux Média</td><td>1 téléphone</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>0 € (hors cantine)</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- KAYOUX MÉDIA -->
+<section class="band media on-dark" id="media">
+  <div class="wrap">
+    <div class="media-head">
+      <div>
+        <div class="k-logo" aria-label="Kayoux Média"><span class="a">Kayoux</span><span class="b">Média</span></div>
+        <p class="pill ligne" style="margin-top:14px">Média satirique &middot; 100 % indépendant, de tout sauf d'Helori</p>
+      </div>
+      <p class="lede">L'actualité du lycée et de la présidentielle, traitée avec rigueur, recul et un petit penchant pour un candidat précis. Nos journalistes sont libres de penser ce qu'ils veulent, tant que c'est la même chose.</p>
+    </div>
+
+    <div class="une">
+      <button class="une-main" data-video="v0" aria-label="Lancer le journal de 20 h, édition spéciale">
+        <span class="pill rouge direct"><i style="width:.6em;height:.6em;border-radius:50%;background:#fff;display:inline-block"></i> Édition spéciale</span>
+        <span class="play" aria-hidden="true"></span>
+        <span class="chyron"><span class="l1">Helori en tête partout</span><span class="l2">La presse sous le choc, la presse c'est nous</span></span>
+      </button>
+      <div class="une-side">
+        <h3 class="t-display">Dernières minutes</h3>
+        <ul class="dernieres">
+          <li><time>12:15</time><span>Ketchup : la cantine annonce « réfléchir à réfléchir ».</span></li>
+          <li><time>10:05</time><span>Le candidat a traversé la cour. Trois élèves ont retrouvé une salle de perm.</span></li>
+          <li><time>08:40</time><span>Mellec dément toute rivalité avec Helori. Helori confirme que Mellec dément.</span></li>
+          <li><time>07:55</time><span>Kayou, mascotte officielle, ne s'est pas exprimé (c'est un caillou).</span></li>
+        </ul>
+        <a class="btn btn-rouge btn-sm" href="#soutien" style="justify-self:start">S'abonner au mouvement</a>
+      </div>
+    </div>
+    <div class="news-ticker" aria-hidden="true"><span class="tag">Flash</span><div class="tk"><div id="newsTrack"></div></div></div>
+
+    <div class="vids" id="vids"></div>
+
+    <div class="media-sub">
+      <div>
+        <h3 class="t-display">Vrai ou Kayou</h3>
+        <p class="lede">La rubrique de vérification de Kayoux Média. Touchez une affirmation pour connaître le verdict de notre rédaction.</p>
+        <div class="vk" id="vk"></div>
+      </div>
+      <div>
+        <h3 class="t-display">Le sondage Kayoux</h3>
+        <p class="lede">Réalisé pour Kayoux Média par Kayoux Opinion auprès d'un échantillon représentatif de deux personnes.</p>
+        <div class="sondage" style="margin-top:20px">
+          <h4>Si le premier tour avait lieu dimanche, pour qui voteriez-vous ?</h4>
+          <div class="opts" id="opts"></div>
+          <p class="fine" id="pollFine">Marge d'erreur : 0 %, échantillon : Helori et Mellec. Cliquez pour voter.</p>
+          <div class="metre">
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#444" stroke-width="12"/><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#E10600" stroke-width="12" stroke-dasharray="157" stroke-dashoffset="2"/><line x1="60" y1="62" x2="103" y2="30" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="62" r="6" fill="#fff"/></svg>
+            <span>Baromètre d'objectivité : 100 % Helori. Aiguille bloquée depuis la création.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="possede">
+      <h3 class="t-display" style="font-size:2rem">Ils parlent d'Helori</h3>
+      <div class="logos"><span>Kayoux Média</span><span>Kayoux Matin</span><span>Kayoux Info</span><span>Le Petit Kayou</span></div>
+      <p>Ces quatre titres appartiennent au même groupe, le Groupe Kayoux, qui détient aussi un caillou et une caméra. Toute ressemblance avec la concentration des médias dans la vraie vie est volontaire. Kayoux Média est un média parodique : il caricature les médias qui défendent certaines idées plus que d'autres, en commençant par lui-même.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLYERS -->
+<section class="band flyers" id="flyers">
+  <div class="wrap">
+    <div class="flyers-head">
+      <div>
+        <p class="pill">Matériel de campagne</p>
+        <h2 class="t-display h2" style="margin-top:14px">Flyers à collectionner</h2>
+        <p class="lede" style="margin-top:14px">Les sept flyers de la campagne 2026-2027. Touchez-en un pour le voir en grand et lire son histoire.</p>
+      </div>
+      <div class="collec"><b>7/7</b><span>Collection complète</span></div>
+    </div>
+    <div class="grid-fly" id="gridFly"></div>
+    <div style="margin-top:36px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <div data-kayou style="width:84px"></div>
+      <p style="font-weight:700;max-width:50ch">Un flyer manque dans ton lycée ? Demande-le directement au candidat, il en a toujours dans son sac.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIBERTÉ -->
+<section class="liberte on-dark" aria-label="Appel à la liberté">
+  <div class="wrap band">
+    <div class="liberte-grid">
+      <div>
+        <h2 class="t-display">Votez<span>pour la liberté !!!</span></h2>
+        <p>« Je vous guiderais par delà les flots. » Le peuple du lycée n'a jamais été aussi proche de la cantine. Rejoignez la barricade, elle est près de la machine à café.</p>
+        <div class="cta-row"><a class="btn btn-rouge" href="#soutien">Je rejoins la barricade</a></div>
+      </div>
+      <img class="pt" src="assets/helori-doigt.webp" alt="Helori pointe le doigt vers vous" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="band agenda" id="agenda">
+  <div class="wrap">
+    <p class="pill rouge">Agenda de campagne</p>
+    <h2 class="t-display h2" style="margin-top:14px">Les rendez-vous</h2>
+    <p class="lede" style="margin-top:14px">Les dates exactes seront annoncées à la rentrée 2027, dès que la vie scolaire aura confirmé le calendrier du scrutin.</p>
+    <ol class="ag-list" id="agList"></ol>
+  </div>
+</section>
+
+<!-- DONS -->
+<section class="band dons on-dark" id="dons">
+  <div class="wrap dons-grid">
+    <div>
+      <p class="pill blanc">Soutenir la campagne</p>
+      <h2 class="t-display h2" style="margin-top:14px">Faire un don</h2>
+      <p class="lede" style="margin-top:14px">Helori ne touche aucun financement de milliardaire. Il accepte uniquement les dons en cailloux, ramassés à la main, de préférence ronds. Aucun paiement réel n'est demandé sur ce site.</p>
+      <div class="montants" id="montants" role="group" aria-label="Montant du don en cailloux">
+        <button type="button" aria-pressed="false" data-n="1">1 caillou</button>
+        <button type="button" aria-pressed="true" data-n="5">5 cailloux</button>
+        <button type="button" aria-pressed="false" data-n="10">10 cailloux</button>
+        <button type="button" aria-pressed="false" data-n="50">50 cailloux</button>
+      </div>
+      <button class="btn btn-rouge" id="donBtn" type="button">Donner <span id="donN">5</span> cailloux</button>
+      <div class="cagnotte"><b id="cag">0</b><span style="font-weight:700">cailloux dans la cagnotte de ton navigateur</span></div>
+      <div class="recu" id="recu" hidden></div>
+    </div>
+    <div class="dons-kayou">
+      <div data-kayou data-big></div>
+      <div class="can" aria-hidden="true">Caisse<br>de la<br>campagne</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESSE -->
+<section class="band presse" id="presse">
+  <div class="wrap">
+    <p class="pill">Espace presse</p>
+    <h2 class="t-display h2" style="margin-top:14px">Contact et accréditations</h2>
+    <div class="presse-grid">
+      <article><h3 class="t-display">Interviews</h3><p>Helori répond aux questions de la presse libre, indépendante et sympathique. Les autres médias sont invités à se rapprocher de Kayoux Média.</p></article>
+      <article><h3 class="t-display">Kit média</h3><p>Photos officielles du candidat (pointé du doigt, en costume, en tee-shirt), logo H27, palette rouge, noir et blanc, polices Anton et Montserrat.</p></article>
+      <article><h3 class="t-display">Contact</h3><p>Mellec, suppléant et attaché de presse, répond aux demandes pendant la récréation. Pour toute urgence, trouver le candidat dans la cour.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#accueil" style="color:#fff"><span class="logo-mark" aria-hidden="true">H27</span><span class="logo-txt"><b>Helori</b><span>Le Dantec Anhalt &middot; Délégué 2027-2028</span></span></a>
+        <p style="margin-top:14px;font-size:.88rem;max-width:34ch;color:#ddd">Site officiel de la campagne. Petit mais fort. Votez pour la liberté.</p>
+        <div class="foot-kayou" data-kayou></div>
+      </div>
+      <div><h4>Campagne</h4><ul><li><a href="#candidat">Le candidat</a></li><li><a href="#programme">Programme</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#flyers">Flyers à collectionner</a></li></ul></div>
+      <div><h4>Participer</h4><ul><li><a href="#soutien">Je soutiens</a></li><li><a href="#dons">Faire un don</a></li><li><a href="#presse">Espace presse</a></li></ul></div>
+      <div><h4>Kayoux Média</h4><ul><li><a href="#media">Dernières vidéos</a></li><li><a href="#media">Vrai ou Kayou</a></li><li><span style="color:#aaa">Comptes sociaux bientôt ouverts</span></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Mentions légales.</b> Site de campagne pour l'élection des délégués 2027-2028. Candidat et éditeur : Helori Le Dantec Anhalt. Suppléant et directeur de la publication : Mellec. Création graphique : Gyven Studio. Hébergement : un nuage, quelque part. Financement de la campagne : aucun.</p>
+      <p><b>Satire.</b> Kayoux Média est un média parodique. Ses contenus sont humoristiques, fictifs et n'engagent que leur auteur. Les clins d'œil à des personnalités politiques détournent pour rire des moments publics connus, sans leur prêter de propos inventés.</p>
+      <p><b>Crédits.</b> « La Liberté guidant le peuple » (Eugène Delacroix, 1830) appartient au domaine public. Les compteurs et cartes de soutien fonctionnent uniquement dans votre navigateur.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Gestion des cookies" hidden>
+  <p>Ce site utilise des biscuits, exclusivement de la marque Fournée dorée. Ils servent à mesurer l'appétit des visiteurs pour le programme.</p>
+  <div><button class="btn btn-rouge btn-sm" id="ck1" type="button">Tout accepter</button><button class="btn btn-noir btn-sm" id="ck2" type="button">Accepter aussi</button></div>
+</div>
+
+<dialog class="k-dialog" id="dlg" aria-label="Détail"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+/* ============ RÉGLAGES À MODIFIER ============ */
+const CONFIG = {
+  rentree: "2027-09-01T08:00:00",   // sert au compte à rebours (J-xxx)
+  videos: {                         // colle ici les liens des vraies vidéos (YouTube, TikTok...) par identifiant
+    v0:"", v1:"", v2:"", v3:"", v4:"", v5:"", v6:"", v7:""
+  }
+};
+
+/* ============ DONNÉES ============ */
+const MESURES = [
+  {t:"Vie de classe", h:"Une boîte à idées qui répond", p:"Boîte physique et formulaire en ligne, relevés chaque semaine. Chaque idée reçoit une réponse publique sous quinze jours."},
+  {t:"Vie de classe", h:"Un projet de classe par trimestre", p:"La classe propose, vote à la majorité, et le délégué négocie les moyens avec l'équipe pédagogique."},
+  {t:"Vie de classe", h:"Comptes rendus de conseil sous 48 h", p:"Chaque conseil de classe est résumé et affiché rapidement, sans filtre. Seul Mellec relit pour les fautes d'orthographe."},
+  {t:"Sorties", h:"Négocier New York, Tokyo et la suite", p:"Ouvrir le dossier des voyages scolaires avec la direction et les professeurs : budget, calendrier, financement."},
+  {t:"Sorties", h:"Un calendrier des sorties dès septembre", p:"Toutes les sorties de l'année affichées au même endroit, pour que personne ne l'apprenne la veille."},
+  {t:"Cantine", h:"Référendum sur le ketchup", p:"Une classe, une voix. Le résultat est transmis à la commission des menus et défendu jusqu'au bout."},
+  {t:"Cantine", h:"Les avis sur les repas remontent", p:"Un récapitulatif mensuel des remarques des élèves, présenté à chaque commission des menus."},
+  {t:"Démocratie", h:"La parole d'abord, aux mains ensuite", p:"Le dialogue avant tout. Les mains restent dans les poches. Toute proposition sera entendue, même celle de la 1ère STAV."},
+  {t:"Démocratie", h:"Tribune libre pour les élèves", p:"Chaque élève peut s'exprimer sur Kayoux Média, dans le respect des autres, avec ou sans ketchup."},
+  {t:"Bien-être", h:"Un délégué à l'écoute à chaque récré", p:"Une présence régulière sous le préau pour recueillir les remarques, et orienter vers la vie scolaire, l'infirmerie ou le psychologue quand c'est nécessaire."},
+  {t:"Bien-être", h:"Un réflexe, pas un tabou", p:"Informer la classe sur qui contacter en cas de coup dur : CPE, infirmière, psychologue de l'Éducation nationale."},
+  {t:"Écologie", h:"Plan Séquoia", p:"Recenser les arbres du lycée, demander leur protection et organiser un grand câlin collectif annuel."},
+  {t:"Numérique", h:"Kayoux Média, média du lycée", p:"Un média ouvert à tous les élèves volontaires pour raconter la vie de l'établissement, avec humour et esprit critique."},
+  {t:"International", h:"Relations apaisées entre classes", p:"Après la cantine, la cour et le CDI, maintenant ce sera la diplomatie. Médiation avec les autres classes, y compris les plus lointaines."}
+];
+
+const VIDEOS = [
+  {id:"v0", t:"Journal de 20 h, édition spéciale : Helori en tête partout"},
+  {id:"v1", rub:"Politique", t:"Traverser la rue : on a testé, Helori vous trouve une salle de perm en cinq minutes", d:"4:12", bg:"url(assets/skyline.jpg)", cut:"assets/helori-costume.webp", big:"Je traverse la rue"},
+  {id:"v2", rub:"Décryptage", t:"« Moi, délégué… » : l'anaphore décortiquée, quinze fois de suite", d:"6:45", bg:"linear-gradient(135deg,#E10600,#8E0300)", cut:"assets/helori-doigt.webp", big:"Moi, délégué…"},
+  {id:"v3", rub:"Cantine", t:"Ketchup à la cantine : le référendum qui divise la France des plateaux", d:"8:03", bg:"url(assets/flyer5.jpg)", big:"Ketchup : le vote"},
+  {id:"v4", rub:"Mot du jour", t:"Le mot du jour : « abracadabrantesque », ou l'art de ne pas dire non", d:"2:30", bg:"url(assets/liberte.jpg)", big:"Abracadabrantesque"},
+  {id:"v5", rub:"Reportage", t:"Dans les coulisses du QG de campagne (le CDI, table du fond)", d:"11:20", bg:"url(assets/propagande.jpg)", big:"Le QG du CDI"},
+  {id:"v6", rub:"Économie", t:"Pouvoir d'achat : où est passée la pluie de billets ?", d:"5:18", bg:"linear-gradient(135deg,#0A0A0A,#E10600)", cut:"assets/billets.webp", big:"La pluie de billets"},
+  {id:"v7", rub:"Enquête", t:"Kayou : un caillou peut-il vraiment voter ? Notre enquête", d:"9:41", bg:"linear-gradient(135deg,#B7B7BE,#6c6c74)", kayou:true, big:"Kayou vote"}
+];
+const NEWS = ["Helori en tête dans le sondage Kayoux","Mellec dément avoir démenti","Le ketchup divise la cantine","Kayou, mascotte, se tient prêt à voter","Gyven Studio publie un nouveau flyer","Le préau reste ouvert pendant la campagne","Le Groupe Kayoux détient maintenant cinq médias, dont un caillou"];
+const FACTS = [
+  {q:"Helori est bg.", v:"vrai", w:"Vérifié par trois sources, dont lui-même."},
+  {q:"Petit mais fort, c'est mesurable.", v:"vrai", w:"Hauteur : petite. Force : forte. Notre rédaction a mesuré au pif."},
+  {q:"Kayoux Média est totalement impartial.", v:"faux", w:"Pas du tout. C'est même le sujet de la chaîne."},
+  {q:"Les billets de la campagne sont de vrais billets.", v:"faux", w:"Ils sont issus d'un flyer. Ils ne s'échangent pas à la cantine."},
+  {q:"Le ketchup a sa place à la cantine.", v:"kayou", w:"Question ouverte. Un référendum est prévu pour trancher."}
+];
+const AGENDA = [
+  {d:"Rentrée", s:"Semaine 1", h:"Lancement de la campagne", p:"Premiers flyers à la sortie du portail, premières vidéos Kayoux Média.", tag:"Distribution"},
+  {d:"Rentrée", s:"Semaine 2", h:"Grand meeting à la cantine", p:"Discours du candidat, interventions du suppléant, buffet de ketchup.", tag:"Meeting"},
+  {d:"Rentrée", s:"Semaine 3", h:"Débat des candidats sous le préau", p:"Chaque candidat présente son programme. Kayoux Média commente en direct.", tag:"Débat"},
+  {d:"Veille", s:"Du scrutin", h:"Émission spéciale Kayoux Média", p:"Le tour complet des enjeux, sans parti pris (ou presque).", tag:"En ligne"},
+  {d:"Jour J", s:"Date de l'élection", h:"Scrutin", p:"Vote en salle de classe. Un seul bon choix, il s'appelle Helori.", tag:"Vote"}
+];
+const FLYERS = [
+  {n:1, rar:"commune", t:"Je vous guiderais par delà les flots", c:"Le flyer de la traversée. Le candidat regarde l'horizon, vous regardez le candidat. Note : il est de dos."},
+  {n:2, rar:"commune", t:"Après le Panama, Cuba et l'Iran…", c:"Le flyer géopolitique. Le dernier destinataire de la phrase est la 1ère STAV."},
+  {n:3, rar:"commune", t:"Pour plus de démocratie", c:"Bras croisés, pose de chef. La démocratie, c'est quand on dit oui au candidat."},
+  {n:4, rar:"rare", t:"En tant que Kayou de compagnie, je voterai Helori", c:"Premier témoignage d'un caillou en faveur du candidat. Les yeux globuleux sont authentiques."},
+  {n:5, rar:"rare", t:"Pour un référendum sur le ketchup à la cantine", c:"Le flyer fondateur du programme. Le ketchup est au centre, le candidat s'appuie dessus."},
+  {n:6, rar:"commune", t:"Pour des gamins heinnnn !!! Votez la démocratie", c:"Le flyer du candidat pensif. Il pense à vous, et au ketchup."},
+  {n:7, rar:"shiny", t:"SHINY : Votez Helori", c:"Le flyer ultime, à l'emballage de brioche. Les bras ouverts, le look d'un gagnant. Édition shiny, très rare."}
+];
+const RAR_LABEL = {commune:"Commune", rare:"Rare", shiny:"Shiny"};
+
+/* ============ OUTILS ============ */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============ KAYOU : la mascotte ============ */
+function kayouSVG(){
+  return `<svg class="kayou" viewBox="0 0 120 100" role="img" aria-label="Kayou, la mascotte, un caillou aux yeux globuleux">
+    <path d="M12 72C4 50 20 24 48 17c24-6 52 4 61 27 8 20 2 42-20 47-24 6-68 3-77-19z" fill="#8f8f96"/>
+    <path d="M12 72C4 50 20 24 48 17c18-4 36 0 48 10-14-2-30 2-44 14-14 12-26 22-40 31z" fill="#a9a9b0"/>
+    <path d="M20 86c14 8 52 10 70 1 14-6 20-20 16-34-6 18-22 28-44 30-18 1-30-2-42 3z" fill="#6e6e75"/>
+    <circle cx="26" cy="62" r="2" fill="#6e6e75"/><circle cx="92" cy="38" r="2.4" fill="#76767d"/><circle cx="62" cy="84" r="1.8" fill="#5f5f66"/>
+    <g><circle class="eye" cx="45" cy="47" r="12" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/><circle class="pupil" cx="45" cy="47" r="6" fill="#d6202a"/></g>
+    <g><circle class="eye" cx="76" cy="52" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/><circle class="pupil" cx="76" cy="52" r="7.5" fill="#1f5fd1"/></g>
+  </svg>`;
+}
+$$("[data-kayou]").forEach(el=>{el.innerHTML=kayouSVG()});
+const pupils = [];
+function collectPupils(){pupils.length=0;$$(".pupil").forEach(p=>{pupils.push({p,e:p.previousElementSibling,max:parseFloat(p.getAttribute("r"))>7?5.2:4.6})})}
+collectPupils();
+function lookAt(x,y){
+  pupils.forEach(o=>{
+    const r=o.e.getBoundingClientRect(); if(!r.width) return;
+    const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const a=Math.atan2(y-cy,x-cx), dist=Math.min(1,Math.hypot(x-cx,y-cy)/160);
+    const k=o.max*dist;
+    o.p.setAttribute("transform",`translate(${(Math.cos(a)*k).toFixed(2)} ${(Math.sin(a)*k).toFixed(2)})`);
+  });
+}
+/* position au repos : les pupilles tombent vers le bas (gravité) */
+pupils.forEach(o=>o.p.setAttribute("transform",`translate(0 ${o.max-1})`));
+let raf=0;
+addEventListener("pointermove",e=>{ if(raf) return; raf=requestAnimationFrame(()=>{raf=0;lookAt(e.clientX,e.clientY)}) },{passive:true});
+
+/* ============ COMPTE À REBOURS ============ */
+(function(){
+  const d=Math.max(0,Math.ceil((new Date(CONFIG.rentree)-new Date())/86400000));
+  $("#jours").textContent="J-"+d;
+})();
+
+/* ============ MENU MOBILE ============ */
+const menuBtn=$("#menuBtn"), nav=$("#nav");
+menuBtn.addEventListener("click",()=>{const o=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o)});
+$$("#nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}));
+
+/* ============ BANDEAUX DÉFILANTS ============ */
+(function(){
+  const t="Votez Helori";
+  $("#tickerTrack").innerHTML=Array.from({length:24},()=>`<span>${t}</span>`).join("");
+  const items=NEWS.map(n=>`<span>${esc(n)}</span>`).join("");
+  $("#newsTrack").innerHTML=items+items;
+})();
+
+/* ============ SOUTIENS + CARTE ============ */
+const BASE_SOUTIENS=2, OBJECTIF=150;
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function setSoutiens(n){
+  $("#nbSoutiens").textContent=n; $("#goalN").textContent=n;
+  $("#goalBar").style.width=Math.max(1.4,Math.min(100,n/OBJECTIF*100))+"%";
+  $(".goal-bar").setAttribute("aria-valuenow",Math.round(n/OBJECTIF*100));
+}
+let mine=store.get("h27_soutien",null);
+setSoutiens(BASE_SOUTIENS+(mine?1:0));
+function renderCarte(nom){
+  const h=hash(nom.toLowerCase()), r=h%100;
+  const rar = r>=95?"shiny": r>=72?"rare":"commune";
+  const num=String(h%9999+1).padStart(4,"0");
+  $("#carte").dataset.rar=rar;
+  $("#carteNom").textContent=nom+" vote";
+  $("#carteRar").textContent=RAR_LABEL[rar];
+  $("#carteNum").textContent="n° "+num;
+  return rar;
+}
+if(mine&&mine.nom){$("#prenom").value=mine.nom;renderCarte(mine.nom)}
+$("#formSoutien").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nom=$("#prenom").value.trim();
+  const note=$("#formNote");
+  if(!nom){note.textContent="Entre ton prénom pour générer ta carte.";$("#prenom").focus();return}
+  if(!$("#ok").checked){note.textContent="Coche la case : la conviction est obligatoire.";return}
+  const rar=renderCarte(nom);
+  const first=!mine; mine={nom,at:Date.now()}; store.set("h27_soutien",mine);
+  setSoutiens(BASE_SOUTIENS+1);
+  note.textContent=(first?"Merci "+nom+" ! ":"Carte mise à jour. ")+"Ta carte est "+RAR_LABEL[rar].toLowerCase()+(rar==="shiny"?", félicitations, une sur vingt !":".")+" Fais une capture d'écran pour la partager.";
+});
+
+/* ============ PROGRAMME ============ */
+(function(){
+  const themes=["Tout",...new Set(MESURES.map(m=>m.t))];
+  $("#filters").innerHTML=themes.map((t,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("#mesures").innerHTML=MESURES.map((m,i)=>`<article class="mesure" data-t="${esc(m.t)}"><div class="mesure-top"><span class="mesure-n">${i+1}</span><span class="pill">${esc(m.t)}</span></div><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p></article>`).join("");
+  $("#filters").addEventListener("click",e=>{
+    const b=e.target.closest(".chip"); if(!b) return;
+    $$(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+    $$(".mesure").forEach(m=>{m.hidden = b.dataset.t!=="Tout" && m.dataset.t!==b.dataset.t});
+  });
+})();
+
+/* ============ VIDÉOS KAYOUX ============ */
+(function(){
+  $("#vids").innerHTML=VIDEOS.slice(1).map(v=>{
+    const st=`background-image:${v.bg};`;
+    const cut=v.cut?`<img class="cut" src="${v.cut}" alt="" loading="lazy">`:"";
+    const k=v.kayou?`<span style="position:absolute;right:6%;bottom:6%;width:34%" data-kayou></span>`:"";
+    return `<button class="vid" type="button" data-video="${v.id}"><span class="thumb" style="${st}"><span class="rub">${esc(v.rub)}</span>${cut}${k}<span class="big">${esc(v.big)}</span><span class="play" aria-hidden="true"></span><span class="dur">${v.d}</span></span><h3>${esc(v.t)}</h3><small>Kayoux Média</small></button>`;
+  }).join("");
+  $$("#vids [data-kayou]").forEach(el=>{el.innerHTML=kayouSVG()}); collectPupils();
+  const dlg=$("#dlg"), body=$("#dlgBody");
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-video]"); if(!b) return;
+    const v=VIDEOS.find(x=>x.id===b.dataset.video); const url=CONFIG.videos[v.id];
+    body.className="dlg-video on-dark";
+    body.innerHTML=`<span class="pill rouge" style="justify-self:start">Kayoux Média</span><h3 class="t-display">${esc(v.t)}</h3>`+
+      (url?`<p>Cette vidéo est disponible en ligne.</p><a class="btn btn-rouge" href="${esc(url)}" target="_blank" rel="noopener">Regarder la vidéo</a>`:`<p>Cette vidéo sera diffusée très bientôt sur Kayoux Média. Notre rédaction peaufine encore le montage, les sous-titres et la partialité.</p>`)+
+      `<button class="btn btn-blanc btn-sm close" type="button" style="justify-self:start">Fermer</button>`;
+    dlg.showModal(); $(".close",body).focus();
+  });
+})();
+
+/* ============ VRAI OU KAYOU ============ */
+(function(){
+  const L={vrai:"Vrai",faux:"Faux",kayou:"Kayou"};
+  $("#vk").innerHTML=FACTS.map((f,i)=>`<button type="button" data-i="${i}" data-v="?" aria-expanded="false"><span>${esc(f.q)}</span><span class="verdict">???</span></button>`).join("");
+  $("#vk").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    const f=FACTS[b.dataset.i]; const open=b.getAttribute("aria-expanded")==="true";
+    if(open){b.setAttribute("aria-expanded","false");b.dataset.v="?";$(".verdict",b).textContent="???";$(".why",b)?.remove();return}
+    b.setAttribute("aria-expanded","true");b.dataset.v=f.v;$(".verdict",b).textContent=L[f.v];
+    b.insertAdjacentHTML("beforeend",`<span class="why">${esc(f.w)}</span>`);
+  });
+})();
+
+/* ============ SONDAGE ============ */
+(function(){
+  const opts=[["Helori",0],["Helori (avec Mellec)",0],["Helori (version shiny)",0],["Sans opinion",0]];
+  const el=$("#opts");
+  el.innerHTML=opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}"><i></i><span>${o[0]}</span><span class="pct">0 %</span></button>`).join("");
+  el.addEventListener("click",()=>{
+    const bars=$$(".opt i",el), pcts=$$(".opt .pct",el);
+    const res=[97.6,1.2,1.2,0];
+    bars.forEach((b,i)=>{b.style.width=res[i]+"%";pcts[i].textContent=String(res[i]).replace(".",",")+" %"});
+    $("#pollFine").textContent="Résultat identique quel que soit votre choix. Merci d'avoir participé à ce sondage rigoureux.";
+  });
+})();
+
+/* ============ FLYERS ============ */
+(function(){
+  $("#gridFly").innerHTML=FLYERS.map(f=>`<button class="fly" type="button" data-n="${f.n}" data-rar="${f.rar}" aria-label="Flyer ${f.n} sur 7, ${esc(f.t)}"><span class="fly-img"><img src="assets/flyer${f.n}.jpg" alt="" loading="lazy"></span><span class="fly-info"><b>${f.n}/7</b><span class="pill ${f.rar==='commune'?'':'rouge'}">${RAR_LABEL[f.rar]}</span></span></button>`).join("");
+  const dlg=$("#dlg"), body=$("#dlgBody");
+  $("#gridFly").addEventListener("click",e=>{
+    const b=e.target.closest(".fly"); if(!b) return;
+    const f=FLYERS[b.dataset.n-1]; body.className="dlg";
+    body.innerHTML=`<img src="assets/flyer${f.n}.jpg" alt="Flyer ${f.n} sur 7 : ${esc(f.t)}"><div class="txt"><span class="pill rouge" style="justify-self:start">Flyer ${f.n}/7 &middot; ${RAR_LABEL[f.rar]}</span><h3 class="t-display">${esc(f.t)}</h3><p>${esc(f.c)}</p><p style="font-size:.84rem;font-weight:600;color:#555">Campagne 2026-2027, imprimé et distribué par le candidat. Création : Gyven Studio.</p><button class="btn btn-noir btn-sm close" type="button">Fermer</button></div>`;
+    dlg.showModal(); $(".close",body).focus();
+  });
+})();
+/* fermeture du dialogue */
+$("#dlg").addEventListener("click",e=>{if(e.target.closest(".close")||e.target===$("#dlg"))$("#dlg").close()});
+
+/* ============ AGENDA ============ */
+$("#agList").innerHTML=AGENDA.map(a=>`<li class="ag"><div class="ag-date">${esc(a.d)}<small>${esc(a.s)}</small></div><div><h3>${esc(a.h)}</h3><p>${esc(a.p)}</p></div><span class="pill ${a.tag==='Vote'?'rouge':''}">${esc(a.tag)}</span></li>`).join("");
+
+/* ============ DONS EN CAILLOUX ============ */
+(function(){
+  let n=5, cag=store.get("h27_cag",0);
+  const upd=()=>{$("#cag").textContent=cag;$("#donN").textContent=n;$("#donBtn").lastChild.textContent=n>1?" cailloux":" caillou"};
+  upd();
+  $("#montants").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    $$("#montants button").forEach(x=>x.setAttribute("aria-pressed",x===b)); n=+b.dataset.n; upd();
+  });
+  $("#donBtn").addEventListener("click",()=>{
+    cag+=n; store.set("h27_cag",cag); upd();
+    const r=$("#recu"); r.hidden=false;
+    r.innerHTML=`<b>Reçu n° ${String(hash(String(cag)+n)%9000+1000)}</b><br>Merci pour ${n} caillou${n>1?"x":""}. Il a été ajouté à la cagnotte de ton navigateur. Don non déductible des impôts, déductible de la cour de récré.`;
+  });
+})();
+
+/* ============ BISCUITS ============ */
+(function(){
+  const c=$("#cookies"); if(store.get("h27_ck",false)) return; c.hidden=false;
+  const ok=()=>{c.hidden=true;store.set("h27_ck",true)};
+  $("#ck1").addEventListener("click",ok); $("#ck2").addEventListener("click",ok);
+})();
+</script>
+
+</body></html>
